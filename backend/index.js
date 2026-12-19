@@ -2,14 +2,16 @@ const express = require("express");
 const app = express();
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
-const movieModel = require("./models/movie.model");
 dotenv.config();
 
-app.get("/home", (req, res) => {
-  return res.json({
-    message: "Welcome to the home page!",
-  });
-});
+//middlewares
+app.use(express.json());
+
+//routes
+const movieRoutes = require("./routes/movie.routes");
+
+app.use("/cosmora/api/v1", movieRoutes);
+
 
 app.listen(process.env.PORT, async () => {
   console.log("Server is running on port " + process.env.PORT);
